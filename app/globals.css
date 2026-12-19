@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-hand: var(--font-caveat), "Comic Sans MS", cursive;
+  --color-paper: #fdfaf2;
+  --color-paper-dark: #2a2722;
+  --color-ink: #2b2b33;
+  --color-rule: #b9d3ea;
+  --color-margin: #f2a7a7;
+}
+
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+
+body { -webkit-font-smoothing: antialiased; }
+
+/* Notebook paper */
+.paper {
+  --line: 32px;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+.dark .paper {
+  --color-rule: #3f4b57;
+  --color-margin: #6b3a3a;
+  background-color: var(--color-paper-dark);
+  color: #ebe6da;
+}
+.paper-ruled {
+  background-image:
+    linear-gradient(to right, transparent 46px, var(--color-margin) 46px, var(--color-margin) 48px, transparent 48px),
+    repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--line) - 1px), var(--color-rule) calc(var(--line) - 1px), var(--color-rule) var(--line));
+  background-attachment: local;
+}
+.paper-plain {
+  /* faint fibre texture for a rough page */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .3  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.paper-text {
+  line-height: var(--line);
+  font-size: 1.35rem;
+}
+.paper-ruled.paper-text, .paper-ruled .paper-text { padding-left: 60px; }
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateX(12px) rotateY(-4deg); }
+  to   { opacity: 1; transform: none; }
+}
